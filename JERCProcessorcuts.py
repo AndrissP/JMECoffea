@@ -305,8 +305,9 @@ def apply_jetNevent_cuts(events, cfg, cutflow_evts, cutflow_jets, processor, dat
     pvzCut = (np.abs(events.PV.z) < 24)
     rxyCut = (np.sqrt(events.PV.x*events.PV.x + events.PV.y*events.PV.y) < 2)
     eventsCut = npvCut & pvzCut & rxyCut
-    if cfg["gen_vtx_dz_cut"]["apply"]==True:
-        gen_vtx_dz_cut = (np.abs(events.GenVtx.z-events.PV.z)<0.2)
+    cut_tmp = cfg["gen_vtx_dz_cut"]
+    if cut_tmp["apply"]==True:
+        gen_vtx_dz_cut = (np.abs(events.GenVtx.z-events.PV.z)<cut_tmp["dz_cut"])
         eventsCut = eventsCut & gen_vtx_dz_cut
     
     selectedEvents = events[eventsCut] 

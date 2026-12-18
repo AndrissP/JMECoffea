@@ -29,7 +29,7 @@ processor_config = {
     # cut: {cut_parameters}
     "good_lepton_cut":      {"apply":True},
     "tight_lepton_veto_id": {"apply":True},
-    "gen_vtx_dz_cut": {"apply": False},
+    "gen_vtx_dz_cut": {"apply": True, "dz_cut": 0.2},
     "recolep_drcut": {"apply":True},
     "jet_pt_cut": {
         "apply":True,
