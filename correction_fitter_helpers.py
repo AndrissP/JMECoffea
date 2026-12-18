@@ -452,7 +452,6 @@ def fit_corrections(etaidx, data_dict, flav, data_tags,
     # but the second case kept for a while to be consistent with the not
     if min_rel_uncert<=0:
         min_rel_uncert_tmp = min_rel_uncert_relative*(np.nanmax(yvals)-np.nanmin(yvals))
-        print('men_rel_uncert_tmp:', min_rel_uncert_tmp)
     else:
         min_rel_uncert_tmp = min_rel_uncert
     stds_orig = stds.copy()

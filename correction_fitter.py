@@ -40,7 +40,14 @@ def correction_fitter(saveplots = True, do_simfit = False, do_Mikkofit = False, 
     eta_binning  = "CoarseCalo"  ### HCalPart, JERC, CoarseCalo, CaloTowers, onebin, Summer20Flavor
     combine_antiflavour = True for flavor-antiflavor uncertainties
     '''
-    
+
+    print("Producing correction fits")
+    print("Correction for:", correction_for)
+    print("Saveplot:" , saveplots)
+    print("Do simfit:", do_simfit)
+    print("Do Mikko fit:", do_Mikkofit)
+    print("Eta binning:", eta_binning)
+    print("Combine antiflavour:", combine_antiflavour)
     if not os.path.exists(figdir):
         os.mkdir(figdir)
     
@@ -515,6 +522,8 @@ def correction_fitter(saveplots = True, do_simfit = False, do_Mikkofit = False, 
     from uncertainty_plotters import color_scheme
     
     unc_eta_str = '_'+eta_binning if eta_binning != "Summer20Flavor" else ''
+    print("eta binning string:", unc_eta_str)
+    print("eta_binning:", eta_binning)
     closure_tag = None
     if correction_for == 'MGQCD_Py': #used only for the flavor uncertainties
         tags, names = ['_L5_QCD-MG-Py', '_L5_Pythia-TTBAR'], ['QCD, MG+Py8', f"{ttbarlab} Pow+Py8"]
@@ -568,7 +577,7 @@ def correction_fitter(saveplots = True, do_simfit = False, do_Mikkofit = False, 
         closure_tag = '_L5_QCD-Py-Run3-2024-Summer24'
         txtfile_outname = (
             'Summer24Prompt24_V5_MC/'
-            f'Summer24Prompt24_V5_MC_L5Flavor_AK4PFPuppi_{sample}.txt'
+            f'Summer24Prompt24_V5_MC_L5Flavor_AK4PFPuppi_{sample}{unc_eta_str}.txt'
         )
     else:
         raise ValueError("Please provide a supported Run 2 or Run 3 correction_for value")
@@ -613,7 +622,7 @@ def correction_fitter(saveplots = True, do_simfit = False, do_Mikkofit = False, 
 if __name__ == "__main__":
     for sample in ('Py', 'Her', 'Sherpa'):
         correction_fitter(
-            saveplots=True,
+            saveplots=False,
             do_simfit=False,
             do_Mikkofit=False,
             correction_for=f'QCD-{sample}-Run3-2024-Summer24',
