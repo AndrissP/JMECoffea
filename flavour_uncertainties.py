@@ -575,7 +575,7 @@ def _build_parser():
     )
     parser.add_argument("--input-dir", default="out")
     parser.add_argument("--fraction-cache")
-    parser.add_argument("--recompute-fractions", action="store_true")
+    parser.add_argument("--recompute-fractions", dest="recompute_fractions", action="store_true", help="Recompute flavor fractions even if a cache exists.")
     parser.add_argument("--correction-type", choices=("J", "T", "ratio", "simfit"), default="T")
     parser.add_argument("--correction-dir")
     parser.add_argument(
@@ -593,7 +593,7 @@ def _build_parser():
     )
     parser.add_argument("--output-dir")
     parser.add_argument("--overwrite-output", action="store_true")
-    parser.add_argument("--divide-herwig-pythia", action="store_true")
+    parser.add_argument("--divide-herwig-pythia", action="store_true", help="Use the Herwig/Pythia ratio in the simfit, otherwise use their difference (Herwig - Pythia)")
     return parser
 
 
